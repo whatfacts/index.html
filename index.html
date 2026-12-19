@@ -74,33 +74,6 @@
       display: block;
     }
 
-    .status-pill {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #10B981;
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
     /* Main Container */
     .container {
       max-width: 480px;
@@ -155,31 +128,7 @@
     .subtitle {
       font-size: 14px;
       color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    /* Eligible Regions Strip */
-    .region-strip {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin-bottom: 15px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #1E293B;
-    }
-
-    .region-strip-label {
-      color: var(--costco-blue);
-      text-transform: uppercase;
-      font-size: 10.5px;
-      letter-spacing: 0.4px;
+      margin-bottom: 16px;
     }
 
     /* Primary CTA Button */
@@ -202,13 +151,6 @@
 
     .cta-btn:active {
       transform: scale(0.98);
-    }
-
-    .cta-subtext {
-      font-size: 11.5px;
-      color: #6B7280;
-      margin-top: 8px;
-      font-weight: 600;
     }
 
     /* Inventory & Timer Strip */
@@ -451,10 +393,6 @@
         class="costco-logo-img"
       />
     </div>
-    <div class="status-pill">
-      <span class="pulse-dot"></span>
-      <span>14 Clearance Codes Left Today</span>
-    </div>
   </header>
 
   <main class="container">
@@ -465,31 +403,12 @@
       <h1>Claim Your <span class="highlight-red">Costco</span> <span class="highlight-blue">Clearance Voucher</span> Up To $750</h1>
       <p class="subtitle">Unlock your secret digital voucher code for warehouse &amp; online electronics bundles before midnight.</p>
 
-      <!-- Eligible Countries Badge -->
-      <div class="region-strip">
-        <span class="region-strip-label">Available In:</span>
-        <span>🇺🇸 USA</span>
-        <span>•</span>
-        <span>🇨🇦 Canada</span>
-        <span>•</span>
-        <span>🇬🇧 UK</span>
-        <span>•</span>
-        <span>🇦🇺 Australia</span>
-      </div>
-
       <a href="https://giftclick.org/?offer_id=1322&aff_id=12436" class="cta-btn">
         Claim Secret Code Now &rarr;
       </a>
-      <div class="cta-subtext">Valid in USA, Canada, UK &amp; Australia • In-Warehouse &amp; Online</div>
     </section>
 
-    <!-- Live Reservation Countdown -->
-    <div class="timer-card">
-      <div class="timer-label">⏳ Your session spot is reserved for:</div>
-      <div class="timer-clock" id="countdown">04:59</div>
-    </div>
-
-    <!-- How It Works Steps -->
+    <!-- How It Works Steps (moved above the countdown timer) -->
     <section class="card-box">
       <div class="section-title">📋 How To Get Your Secret Code:</div>
 
@@ -521,6 +440,12 @@
         💡 <strong>Important:</strong> If you don't see your secret code in your primary inbox within 3 minutes, check your <strong>Spam / Promotions</strong> folder!
       </div>
     </section>
+
+    <!-- Live Reservation Countdown -->
+    <div class="timer-card">
+      <div class="timer-label">⏳ Your session spot is reserved for:</div>
+      <div class="timer-clock" id="countdown">04:59</div>
+    </div>
 
     <!-- Frequently Asked Questions Section -->
     <section class="card-box">
@@ -620,42 +545,12 @@
 
     // 3. Rotating Costco .97 Gift Card Pop-Ups Across USA, Canada, UK & Australia
     const notifications = [
-      {
-        amount: "$525.97",
-        name: "Chloe B.",
-        city: "Toronto, ON 🇨🇦",
-        time: "✓ Verified 9 seconds ago"
-      },
-      {
-        amount: "$450.97",
-        name: "Tyler M.",
-        city: "Austin, TX 🇺🇸",
-        time: "✓ Verified 15 seconds ago"
-      },
-      {
-        amount: "$600.97",
-        name: "Liam W.",
-        city: "Vancouver, BC 🇨🇦",
-        time: "✓ Verified 21 seconds ago"
-      },
-      {
-        amount: "£500.97",
-        name: "Sophie H.",
-        city: "London, UK 🇬🇧",
-        time: "✓ Verified 28 seconds ago"
-      },
-      {
-        amount: "$689.97",
-        name: "Alyssa P.",
-        city: "Denver, CO 🇺🇸",
-        time: "✓ Verified 34 seconds ago"
-      },
-      {
-        amount: "$550.97",
-        name: "Noah T.",
-        city: "Sydney, AU 🇦🇺",
-        time: "✓ Verified 41 seconds ago"
-      }
+      { amount: "$525.97", name: "Chloe B.", city: "Toronto, ON 🇨🇦", time: "✓ Verified 9 seconds ago" },
+      { amount: "$450.97", name: "Tyler M.", city: "Austin, TX 🇺🇸", time: "✓ Verified 15 seconds ago" },
+      { amount: "$600.97", name: "Liam W.", city: "Vancouver, BC 🇨🇦", time: "✓ Verified 21 seconds ago" },
+      { amount: "£500.97", name: "Sophie H.", city: "London, UK 🇬🇧", time: "✓ Verified 28 seconds ago" },
+      { amount: "$689.97", name: "Alyssa P.", city: "Denver, CO 🇺🇸", time: "✓ Verified 34 seconds ago" },
+      { amount: "$550.97", name: "Noah T.", city: "Sydney, AU 🇦🇺", time: "✓ Verified 41 seconds ago" }
     ];
 
     let currentIndex = 0;
